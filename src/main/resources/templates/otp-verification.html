@@ -1,0 +1,43 @@
+<div
+	style="
+		background-color: #ffffff;
+		border-radius: 8px;
+		padding: 20px;
+		max-width: 500px;
+		box-shadow: 0 0 10px rgba(0,0,0,0.1);
+		text-align: center;
+		font-family: Arial, sans-serif;
+	"
+>
+	<h2 style="margin: 20px 0 10px;font-size: 1.6rem;">Hello, Elgun Zamanov!</h2>
+	<p>Your One-Time Password (OTP) for verification is:</p>
+	<div
+		style="
+			font-size: 24px;
+			font-weight: bold;
+			background-color: #f8f9fa;
+			padding: 15px;
+			text-align: center;
+			border-radius: 8px;
+			border: 1px dashed #007bff;
+			color: #007bff;
+			margin: 15px 0;
+		"
+	>
+		${otp}
+	</div>
+	
+	<p style="margin-top: 20px;">
+		Please use this OTP to complete your verification.
+		The OTP is valid for the next <span style="color: #007bff; font-weight: 600">${otpExpiration}</span>.
+	</p>
+	
+	<div style="color: #6c757d; font-size: 14px; text-align: center; margin-top: 20px;">
+		<p>If you did not request this OTP, please
+			<a href="${websiteBaseUrl}/contact" style="color: #007bff; text-decoration: none;">
+				contact us
+			</a> immediately.
+		</p>
+		<p>Thank you,<br>Elgun Zamanov</p>
+	</div>
+</div>

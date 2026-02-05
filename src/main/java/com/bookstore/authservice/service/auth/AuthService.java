@@ -1,0 +1,26 @@
+package com.bookstore.authservice.service.auth;
+
+import com.bookstore.authservice.config.SecurityProperties;
+import com.bookstore.authservice.security.details.WebAuthDetails;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Service;
+
+import java.time.Duration;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+	private static final long EXPIRATION_PRE_AUTH_TOKEN = Duration.ofSeconds(75).toMillis();
+	private final JwtService jwtService;
+	private final SecurityProperties secProps;
+	private final CookieService cookieService;
+	
+	public void issuePreAuthToken(Authentication auth, HttpServletResponse response) {
+		boolean keepMeSignedIn = auth.getDetails() instanceof WebAuthDetails(boolean meSignedIn) && meSignedIn;
+		String jwt = jwtService.generatePreAuthToken(auth, EXPIRATION_PRE_AUTH_TOKEN, keepMeSignedIn);
+		String cookieName = secProps.getJwt().getPreAuthToken().getCookieName();
+		cookieService.addJwtCookie(response, cookieName, jwt);
+	}
+}

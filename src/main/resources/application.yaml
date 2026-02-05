@@ -4,6 +4,20 @@ server:
 spring:
    application:
       name: auth-service
+   mail:
+      host: smtp.gmail.com
+      port: 587
+      username: elgunzamanv@gmail.com
+      password: "hczp pslg flqi ejdm"
+      properties:
+         mail:
+            smtp:
+               auth: true
+               starttls:
+                  enable: true
+
+base-url:
+   website: http://localhost:3000
 
 management:
    endpoints:
@@ -30,3 +44,28 @@ info:
       name: "auth"
       description: "Book Store Auth Microservice"
       version: 1.0.0
+
+security:
+   jwt:
+      secret: lm10Bar#cr7Rma#jc10Bar#mvb9Acm#dg7Psg#rk10Acm;
+      pre-auth-token:
+         cookie-name: PRE_AUTH_TOKEN
+         path: /
+         http-only: true
+         same-site: Lax
+         secure: false # for development
+         domain: localhost
+      access-token:
+         cookie-name: ACCESS_TOKEN
+         path: /
+         http-only: true
+         same-site: Lax
+         secure: false # for development
+         domain: localhost
+   csrf:
+      cookie-name: XSRF-TOKEN
+      header-name: X-XSRF-TOKEN
+      path: /
+      http-only: false
+      same-site: Lax
+      secure: false # for development
