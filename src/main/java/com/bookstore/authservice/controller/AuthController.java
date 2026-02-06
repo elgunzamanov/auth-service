@@ -1,6 +1,6 @@
 package com.bookstore.authservice.controller;
 
-import com.bookstore.authservice.dto.common.Response;
+import com.bookstore.authservice.dto.common.ResponseDto;
 import com.bookstore.authservice.service.auth.AuthService;
 import com.bookstore.authservice.service.auth.CookieService;
 import com.bookstore.authservice.service.auth.otp.OtpService;
@@ -31,7 +31,7 @@ public class AuthController {
 	private final AuthService authService;
 	
 	@PostMapping("/public/auth/signin")
-	public ResponseEntity<Response<Map<String, String>>> signin(HttpServletResponse response, Authentication auth) {
+	public ResponseEntity<ResponseDto<Map<String, String>>> signin(HttpServletResponse response, Authentication auth) {
 		String email = auth.getName();
 		authService.issuePreAuthToken(auth, response);
 		String otpExpiration = otpService.sendOtpEmail(email);
@@ -39,7 +39,7 @@ public class AuthController {
 		Map<String, String> data = Map.of("otpExpiration", otpExpiration);
 		
 		return ResponseEntity.ok(
-			Response.<Map<String, String>>builder()
+			ResponseDto.<Map<String, String>>builder()
 				.status(HttpStatus.OK.value())
 				.message("OTP has been sent to your email. Please verify to complete signin.")
 				.data(data)
@@ -48,11 +48,11 @@ public class AuthController {
 	}
 	
 	@PostMapping("/public/auth/2fa/otp")
-	public ResponseEntity<Response<Void>> verifyOtp(HttpServletResponse response) {
+	public ResponseEntity<ResponseDto<Void>> verifyOtp(HttpServletResponse response) {
 		cookieService.clearPreAuthTokenCookie(response);
 		
 		return ResponseEntity.ok(
-			Response.<Void>builder()
+			ResponseDto.<Void>builder()
 				.status(HttpStatus.OK.value())
 				.message("OTP verified successfully. You are now signed in.")
 				.build()
@@ -65,12 +65,12 @@ public class AuthController {
 	}
 	
 	@PostMapping("/auth/signout")
-	public ResponseEntity<Response<Void>> signout(HttpServletResponse response) {
+	public ResponseEntity<ResponseDto<Void>> signout(HttpServletResponse response) {
 		cookieService.clearAccessTokenCookie(response);
 		cookieService.clearCsrfTokenCookie(response);
 		
 		return ResponseEntity.ok(
-			Response.<Void>builder()
+			ResponseDto.<Void>builder()
 				.status(HttpStatus.OK.value())
 				.message("You’ve signed out successfully.")
 				.build()

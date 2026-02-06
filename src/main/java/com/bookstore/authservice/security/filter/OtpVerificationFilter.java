@@ -1,6 +1,7 @@
 package com.bookstore.authservice.security.filter;
 
 import com.bookstore.authservice.constant.ApiEndpoint;
+import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.security.auth.PostOtpAuthenticationToken;
 import com.bookstore.authservice.security.auth.PreAuthAuthenticationToken;
 import com.bookstore.authservice.service.auth.CookieService;
@@ -70,7 +71,7 @@ public class OtpVerificationFilter extends OncePerRequestFilter {
 		response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 		new ObjectMapper().writeValue(
 			response.getWriter(),
-			Map.of("message", "Invalid OTP code!")
+			Map.of("message", ErrorMessage.INVALID_OTP_CODE.getMessage())
 		);
 	}
 	

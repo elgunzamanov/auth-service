@@ -1,5 +1,6 @@
 package com.bookstore.authservice.exception;
 
+import com.bookstore.authservice.constant.ErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.NonNull;
@@ -17,30 +18,23 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
 		HttpServletResponse response,
 		@NonNull AuthenticationException exception
 	) throws IOException {
-		LocalDateTime currentTimeStamp = LocalDateTime.now();
-		String message = exception.getMessage() == null
+		String message = exception.getMessage() != null
 			? exception.getMessage()
-			: "Invalid username or password";
-		String path = request.getRequestURI();
+			: ErrorMessage.INVALID_CREDENTIALS.getMessage();
 		
-		response.setHeader("book-store-error-reason", "Authentication failed");
+		response.setHeader("book-store-error-reason", ErrorMessage.AUTHENTICATION_FAILED.getMessage());
 		response.setStatus(HttpStatus.UNAUTHORIZED.value());
 		response.setContentType("application/json;charset=UTF-8");
 		
 		String jsonResponse = String.format(
-			"{" +
-				"\"timestamp\": \"%s\"," +
-				"\"status\": %d," +
-				"\"error\": \"%s\"," +
-				"\"message\": \"%s\"," +
-				"\"path\": \"%s\"" +
-			"}",
-			currentTimeStamp,
+			"{ \"timestamp\": \"%s\", \"status\": %d, \"error\": \"%s\", \"message\": \"%s\", \"path\": \"%s\" }",
+			LocalDateTime.now(),
 			HttpStatus.UNAUTHORIZED.value(),
 			HttpStatus.UNAUTHORIZED.getReasonPhrase(),
-			message,
-			path
+			message.replace("\"", "\\\""),
+			request.getRequestURI()
 		);
+		
 		response.getWriter().write(jsonResponse);
 		response.getWriter().flush();
 	}

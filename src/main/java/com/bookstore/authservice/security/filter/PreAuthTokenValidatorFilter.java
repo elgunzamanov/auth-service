@@ -2,6 +2,7 @@ package com.bookstore.authservice.security.filter;
 
 import com.bookstore.authservice.config.SecurityProperties;
 import com.bookstore.authservice.constant.ApiEndpoint;
+import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.security.auth.PreAuthAuthenticationToken;
 import com.bookstore.authservice.service.auth.CookieService;
 import com.bookstore.authservice.service.auth.JwtService;
@@ -60,7 +61,7 @@ public class PreAuthTokenValidatorFilter extends OncePerRequestFilter {
 			} catch (Exception ex) {
 				SecurityContextHolder.clearContext();
 				cookieService.clearPreAuthTokenCookie(response);
-				response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid token received");
+				response.sendError(HttpServletResponse.SC_UNAUTHORIZED, ErrorMessage.INVALID_TOKEN.getMessage());
 				return;
 			}
 		}

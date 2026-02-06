@@ -1,9 +1,11 @@
 package com.bookstore.authservice.config;
 
 import com.bookstore.authservice.dto.AuthUserDto;
+import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -11,7 +13,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -26,10 +27,22 @@ public class CustomUserDetailsService implements UserDetailsService {
 		try {
 			authUserDto = userFeignClient.getUser(username).getBody();
 		} catch (feign.FeignException.NotFound ex) {
-			throw new UsernameNotFoundException("User not found with username: " + username);
+			throw new UsernameNotFoundException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
-		var authorities = Optional.ofNullable(Objects.requireNonNull(authUserDto).getRoles())
+		if (authUserDto == null) {
+			throw new UsernameNotFoundException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
+		}
+		
+		if (!authUserDto.getIsVerified()) {
+			throw new DisabledException(ErrorMessage.ACCOUNT_NOT_VERIFIED.getMessage());
+		}
+		
+		if (!authUserDto.getIsEnabled()) {
+			throw new DisabledException(ErrorMessage.ACCOUNT_DISABLED.getMessage());
+		}
+		
+		var authorities = Optional.ofNullable(authUserDto.getRoles())
 			.map(roles -> roles.stream()
 				.filter(role -> role.getName() != null)
 				.map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))

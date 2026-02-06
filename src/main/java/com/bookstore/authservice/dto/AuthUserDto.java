@@ -8,5 +8,7 @@ import java.util.Set;
 public class AuthUserDto {
 	private String email;
 	private String passwordHash;
+	private Boolean isVerified;
+	private Boolean isEnabled;
 	private Set<RoleDto> roles;
 }
