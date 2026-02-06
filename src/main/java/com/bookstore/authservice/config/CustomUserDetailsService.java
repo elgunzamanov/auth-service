@@ -5,12 +5,13 @@ import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -22,16 +23,16 @@ public class CustomUserDetailsService implements UserDetailsService {
 	
 	@Override
 	@NonNull
-	public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
+	public UserDetails loadUserByUsername(@NonNull String username) throws AuthenticationException {
 		AuthUserDto authUserDto;
 		try {
 			authUserDto = userFeignClient.getUser(username).getBody();
 		} catch (feign.FeignException.NotFound ex) {
-			throw new UsernameNotFoundException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
+			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
 		if (authUserDto == null) {
-			throw new UsernameNotFoundException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
+			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
 		if (!authUserDto.getIsVerified()) {

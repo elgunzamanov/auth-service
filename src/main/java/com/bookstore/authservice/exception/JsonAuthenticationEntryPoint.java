@@ -7,10 +7,12 @@ import lombok.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
 
+@Component
 public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
 	@Override
 	public void commence(
@@ -27,7 +29,13 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
 		response.setContentType("application/json;charset=UTF-8");
 		
 		String jsonResponse = String.format(
-			"{ \"timestamp\": \"%s\", \"status\": %d, \"error\": \"%s\", \"message\": \"%s\", \"path\": \"%s\" }",
+			"{ " +
+				"\"timestamp\": \"%s\", " +
+				"\"status\": %d, " +
+				"\"error\": \"%s\", " +
+				"\"message\": \"%s\", " +
+				"\"path\": \"%s\" " +
+			"}",
 			LocalDateTime.now(),
 			HttpStatus.UNAUTHORIZED.value(),
 			HttpStatus.UNAUTHORIZED.getReasonPhrase(),

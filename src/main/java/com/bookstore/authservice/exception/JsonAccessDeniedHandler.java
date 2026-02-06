@@ -23,7 +23,13 @@ public class JsonAccessDeniedHandler implements AccessDeniedHandler {
 		response.setContentType("application/json;charset=UTF-8");
 		
 		String jsonResponse = String.format(
-			"{ \"timestamp\": \"%s\", \"status\": %d, \"error\": \"%s\", \"message\": \"%s\", \"path\": \"%s\" }",
+			"{ " +
+				"\"timestamp\": \"%s\", " +
+				"\"status\": %d, " +
+				"\"error\": \"%s\", " +
+				"\"message\": \"%s\", " +
+				"\"path\": \"%s\" " +
+			"}",
 			LocalDateTime.now(),
 			HttpStatus.FORBIDDEN.value(),
 			HttpStatus.FORBIDDEN.getReasonPhrase(),
