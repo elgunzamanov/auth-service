@@ -2,7 +2,6 @@ package com.bookstore.authservice.config;
 
 import com.bookstore.authservice.constant.ApiEndpoint;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
@@ -11,7 +10,6 @@ import java.util.Set;
 
 import static com.bookstore.authservice.constant.ApiEndpoint.XSRF_TOKEN;
 
-@Slf4j
 public class CsrfIgnoreMatcher implements RequestMatcher {
 	private static final Set<String> SAFE_METHODS = Set.of(
 		HttpMethod.GET.name(),
