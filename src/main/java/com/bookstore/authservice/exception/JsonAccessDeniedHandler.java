@@ -24,18 +24,20 @@ public class JsonAccessDeniedHandler implements AccessDeniedHandler {
 		HttpServletResponse response,
 		@NonNull AccessDeniedException exception
 	) throws IOException {
-		response.setHeader("book-store-denied-reason", ErrorMessage.AUTHORIZATION_FAILED.getMessage());
+		response.setHeader("X-Book-Store-Denied-Reason", ErrorMessage.AUTHORIZATION_FAILED.getMessage());
 		response.setStatus(HttpStatus.FORBIDDEN.value());
 		response.setContentType("application/json;charset=UTF-8");
 		
 		ErrorResponse errorResponse = new ErrorResponse(
-			LocalDateTime.now().format(formatter),
+			LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")),
 			HttpStatus.FORBIDDEN.value(),
 			HttpStatus.FORBIDDEN.getReasonPhrase(),
 			ErrorMessage.ACCESS_DENIED.getMessage(),
 			request.getRequestURI()
 		);
 		
-		OBJECT_MAPPER.writeValue(response.getOutputStream(), errorResponse);
+		if (!response.isCommitted()) {
+			objectMapper.writeValue(response.getOutputStream(), errorResponse);
+		}
 	}
 }
