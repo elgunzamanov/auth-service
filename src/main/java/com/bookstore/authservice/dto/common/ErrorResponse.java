@@ -1,4 +1,4 @@
-﻿package com.bookstore.userservice.dto.common;
+﻿package com.bookstore.authservice.dto.common;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;

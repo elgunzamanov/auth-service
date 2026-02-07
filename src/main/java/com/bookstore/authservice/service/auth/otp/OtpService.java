@@ -18,7 +18,7 @@ public class OtpService {
 	public String sendOtpEmail(String email) {
 		String otp = OtpUtil.generateOtp();
 		String hashedOtp = OtpUtil.hashOtp(otp);
-		String otpExpiration = otpStorageService.storeOtp(email, hashedOtp, EXPIRATION_OTP_SECONDS);
+		String expiresAt = otpStorageService.storeOtp(email, hashedOtp, EXPIRATION_OTP_SECONDS);
 		
 		emailService.sendEmail(
 			email,
@@ -30,7 +30,7 @@ public class OtpService {
 			)
 		);
 		
-		return otpExpiration;
+		return expiresAt;
 	}
 	
 	public boolean verifyOtp(String email, String submittedOtp) {

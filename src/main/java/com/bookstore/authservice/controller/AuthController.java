@@ -1,6 +1,7 @@
 package com.bookstore.authservice.controller;
 
-import com.bookstore.authservice.dto.common.ResponseDto;
+import com.bookstore.authservice.constant.AuthStatus;
+import com.bookstore.authservice.dto.common.SuccessResponse;
 import com.bookstore.authservice.service.auth.AuthService;
 import com.bookstore.authservice.service.auth.CookieService;
 import com.bookstore.authservice.service.auth.otp.OtpService;
@@ -29,49 +30,53 @@ public class AuthController {
 	private final AuthService authService;
 	
 	@PostMapping("/public/auth/signin")
-	public ResponseEntity<ResponseDto<Map<String, String>>> signin(HttpServletResponse response, Authentication auth) {
+	public ResponseEntity<SuccessResponse<Map<String, String>>> signin(HttpServletResponse response, Authentication auth) {
 		String email = auth.getName();
 		authService.issuePreAuthToken(auth, response);
-		String otpExpiration = otpService.sendOtpEmail(email);
+		String expiresAt = otpService.sendOtpEmail(email);
 		
-		Map<String, String> data = Map.of("otpExpiration", otpExpiration);
+		Map<String, String> data = Map.of("expiresAt", expiresAt);
 		
-		return ResponseEntity.ok(
-			ResponseDto.<Map<String, String>>builder()
-				.status(HttpStatus.OK.value())
-				.message("OTP has been sent to your email. Please verify to complete signin.")
-				.data(data)
-				.build()
-		);
+		SuccessResponse<Map<String, String>> successResponse = SuccessResponse.<Map<String, String>>builder()
+			.status(HttpStatus.OK.value())
+			.message(AuthStatus.OTP_SENT_EMAIL.getMessage())
+			.data(data)
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@PostMapping("/public/auth/2fa/otp")
-	public ResponseEntity<ResponseDto<Void>> verifyOtp(HttpServletResponse response) {
+	public ResponseEntity<SuccessResponse<Void>> verifyOtp(HttpServletResponse response) {
 		cookieService.clearPreAuthTokenCookie(response);
 		
-		return ResponseEntity.ok(
-			ResponseDto.<Void>builder()
-				.status(HttpStatus.OK.value())
-				.message("OTP verified successfully. You are now signed in.")
-				.build()
-		);
+		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message(AuthStatus.OTP_VERIFIED_SUCCESS.getMessage())
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@GetMapping("/public/auth/csrf-token")
-	public ResponseEntity<Void> triggerCsrfToken() {
-		return ResponseEntity.ok().build();
+	public ResponseEntity<SuccessResponse<Void>> triggerCsrfToken() {
+		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@PostMapping("/auth/signout")
-	public ResponseEntity<ResponseDto<Void>> signout(HttpServletResponse response) {
+	public ResponseEntity<SuccessResponse<Void>> signout(HttpServletResponse response) {
 		cookieService.clearAccessTokenCookie(response);
 		cookieService.clearCsrfTokenCookie(response);
 		
-		return ResponseEntity.ok(
-			ResponseDto.<Void>builder()
-				.status(HttpStatus.OK.value())
-				.message("You’ve signed out successfully.")
-				.build()
-		);
+		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message(AuthStatus.SIGNED_OUT_SUCCESS.getMessage())
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 }

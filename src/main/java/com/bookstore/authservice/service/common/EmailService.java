@@ -53,13 +53,10 @@ public class EmailService {
 		}
 	}
 	
-	public String loadUserRegistrationTemplate(String templatePath, String token) {
+	public String loadUserRegistrationTemplate(String templatePath) {
 		return loadTemplate(
 			templatePath,
-			Map.of(
-				"${websiteBaseUrl}", websiteBaseUrl,
-				"${token}", token
-			)
+			Map.of("${websiteBaseUrl}", websiteBaseUrl)
 		);
 	}
 	

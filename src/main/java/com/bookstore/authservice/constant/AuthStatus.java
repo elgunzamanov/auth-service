@@ -1,16 +1,16 @@
-package com.bookstore.userservice.constant;
+package com.bookstore.authservice.constant;
 
 import lombok.Getter;
 
 @Getter
-public enum UserStatus {
-    CREATED("User created successfully."),
-    UPDATED("User updated successfully."),
-    DELETED("User deleted successfully.");
+public enum AuthStatus {
+    OTP_SENT_EMAIL("OTP has been sent to your email. Please verify to complete signin."),
+    OTP_VERIFIED_SUCCESS("OTP verified successfully. You are now signed in."),
+    SIGNED_OUT_SUCCESS("You’ve signed out successfully.");
 
     private final String message;
 
-    UserStatus(String message) {
+    AuthStatus(String message) {
         this.message = message;
     }
 }
