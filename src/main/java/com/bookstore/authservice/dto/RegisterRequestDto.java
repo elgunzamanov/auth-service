@@ -1,9 +1,9 @@
-﻿package com.bookstore.authservice.dto;
+package com.bookstore.authservice.dto;
 
 import lombok.Data;
 
 @Data
-public class UserRegisterDto {
+public class RegisterRequestDto {
 	private String firstName;
 	private String lastName;
 	private String email;

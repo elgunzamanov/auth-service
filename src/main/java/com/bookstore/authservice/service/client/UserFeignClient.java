@@ -1,7 +1,8 @@
 package com.bookstore.authservice.service.client;
 
 import com.bookstore.authservice.dto.AuthUserDto;
-import com.bookstore.authservice.dto.UserRegisterDto;
+import com.bookstore.authservice.dto.RegisterRequestDto;
+import com.bookstore.authservice.dto.RegisterResponseDto;
 import com.bookstore.authservice.dto.common.SuccessResponse;
 import jakarta.validation.Valid;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -17,5 +18,5 @@ public interface UserFeignClient {
 	ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email);
 	
 	@PostMapping(value = "/api/v1/users", consumes = "application/json")
-	ResponseEntity<SuccessResponse<String>> createUser(@Valid @RequestBody UserRegisterDto userRegisterDto);
+	ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(@Valid @RequestBody RegisterRequestDto registerRequestDto);
 }

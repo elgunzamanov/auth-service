@@ -3,6 +3,7 @@ package com.bookstore.authservice.config;
 import com.bookstore.authservice.dto.AuthUserDto;
 import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.service.client.UserFeignClient;
+import feign.FeignException;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -14,6 +15,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -26,8 +28,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 	public UserDetails loadUserByUsername(@NonNull String username) throws AuthenticationException {
 		AuthUserDto authUserDto;
 		try {
-			authUserDto = userFeignClient.getUser(username).getBody();
-		} catch (feign.FeignException.NotFound ex) {
+			authUserDto = Objects.requireNonNull(userFeignClient.getUser(username).getBody()).getData();
+		} catch (FeignException.NotFound | NullPointerException ex) {
 			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
