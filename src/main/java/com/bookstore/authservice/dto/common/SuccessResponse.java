@@ -1,4 +1,4 @@
-package com.bookstore.authservice.dto.common;
+package com.bookstore.userservice.dto.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
@@ -11,7 +11,7 @@ import lombok.experimental.FieldDefaults;
 @Setter
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ResponseDto<T> {
+public class SuccessResponse<T> {
 	int status;
 	String message;
 	T data;
