@@ -30,18 +30,20 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
 			? exception.getMessage()
 			: ErrorMessage.INVALID_CREDENTIALS.getMessage();
 		
-		response.setHeader("book-store-error-reason", ErrorMessage.AUTHENTICATION_FAILED.getMessage());
+		response.setHeader("X-Book-Store-Error-Reason", ErrorMessage.AUTHENTICATION_FAILED.getMessage());
 		response.setStatus(HttpStatus.UNAUTHORIZED.value());
 		response.setContentType("application/json;charset=UTF-8");
 		
 		ErrorResponse errorResponse = new ErrorResponse(
-			LocalDateTime.now().format(formatter),
+			LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")),
 			HttpStatus.UNAUTHORIZED.value(),
 			HttpStatus.UNAUTHORIZED.getReasonPhrase(),
 			message,
 			request.getRequestURI()
 		);
 		
-		OBJECT_MAPPER.writeValue(response.getOutputStream(), errorResponse);
+		if (!response.isCommitted()) {
+			objectMapper.writeValue(response.getOutputStream(), errorResponse);
+		}
 	}
 }
