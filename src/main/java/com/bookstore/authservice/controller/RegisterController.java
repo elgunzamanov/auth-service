@@ -1,4 +1,4 @@
-﻿package com.bookstore.authservice.controller;
+package com.bookstore.authservice.controller;
 
 import com.bookstore.authservice.constant.AuthStatus;
 import com.bookstore.authservice.constant.ErrorMessage;
@@ -44,7 +44,7 @@ public class RegisterController {
 
 		emailService.sendEmail(
 			registerResponseDto.getEmail(),
-			"Confirm your Account",
+			"Confirm your Email",
 			emailService.loadUserRegistrationTemplate("templates/user-registration.html")
 		);
 		
@@ -56,16 +56,15 @@ public class RegisterController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
 	}
 	
-	// Step 2: Email verification
-	//@PatchMapping("/public/register/verify/{token}")
-	//public ResponseEntity<Response<Void>> verifyEmail(@PathVariable String token) {
-	//	userService.verifyEmail(token);
+	//@PatchMapping("/public/register/verify-email")
+	//public ResponseEntity<SuccessResponse<Void>> verifyEmail() {
+	//	userService.verifyEmail();
 	//
-	//	Response<Void> response = Response.<Void>builder()
+	//	SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
 	//		.status(HttpStatus.OK.value())
-	//		.message("Email verified successfully. You can now log in.")
+	//		.message(AuthStatus.EMAIL_VERIFIED_SUCCESS.getMessage())
 	//		.build();
 	//
-	//	return ResponseEntity.status(HttpStatus.OK).body(response);
+	//	return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	//}
 }
