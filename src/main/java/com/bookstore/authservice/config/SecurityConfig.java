@@ -4,6 +4,7 @@ import com.bookstore.authservice.constant.ApiEndpoint;
 import com.bookstore.authservice.exception.JsonAccessDeniedHandler;
 import com.bookstore.authservice.exception.JsonAuthenticationEntryPoint;
 import com.bookstore.authservice.security.filter.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,13 +31,16 @@ import java.util.List;
 public class SecurityConfig {
 	private final String websiteBaseUrl;
 	private final SecurityProperties secProps;
+	private final ObjectMapper objectMapper;
 	
 	public SecurityConfig(
 		@Value("${base-url.website}") String websiteBaseUrl,
-		SecurityProperties secProps
+		SecurityProperties secProps,
+		ObjectMapper objectMapper
 	) {
 		this.websiteBaseUrl = websiteBaseUrl;
 		this.secProps = secProps;
+		this.objectMapper = objectMapper;
 	}
 	
 	@Bean
@@ -78,8 +82,8 @@ public class SecurityConfig {
 			.httpBasic(HttpBasicConfigurer::disable)
 			.formLogin(AbstractHttpConfigurer::disable)
 			.exceptionHandling(ex -> ex
-				.authenticationEntryPoint(new JsonAuthenticationEntryPoint())
-				.accessDeniedHandler(new JsonAccessDeniedHandler())
+				.authenticationEntryPoint(new JsonAuthenticationEntryPoint(objectMapper))
+				.accessDeniedHandler(new JsonAccessDeniedHandler(objectMapper))
 			);
 		
 		return httpSecurity.build();
