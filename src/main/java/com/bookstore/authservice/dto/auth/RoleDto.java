@@ -1,4 +1,4 @@
-package com.bookstore.authservice.dto;
+package com.bookstore.authservice.dto.auth;
 
 import lombok.Data;
 

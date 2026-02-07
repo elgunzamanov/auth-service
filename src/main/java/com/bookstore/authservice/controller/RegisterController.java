@@ -2,8 +2,8 @@ package com.bookstore.authservice.controller;
 
 import com.bookstore.authservice.constant.AuthStatus;
 import com.bookstore.authservice.constant.ErrorMessage;
-import com.bookstore.authservice.dto.RegisterRequestDto;
-import com.bookstore.authservice.dto.RegisterResponseDto;
+import com.bookstore.authservice.dto.auth.RegisterRequestDto;
+import com.bookstore.authservice.dto.auth.RegisterResponseDto;
 import com.bookstore.authservice.dto.common.SuccessResponse;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import com.bookstore.authservice.service.common.EmailService;

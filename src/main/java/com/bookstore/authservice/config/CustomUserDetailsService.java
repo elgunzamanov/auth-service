@@ -1,6 +1,6 @@
 package com.bookstore.authservice.config;
 
-import com.bookstore.authservice.dto.AuthUserDto;
+import com.bookstore.authservice.dto.auth.AuthUserDto;
 import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import feign.FeignException;
