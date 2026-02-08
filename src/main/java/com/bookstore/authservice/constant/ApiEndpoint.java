@@ -7,19 +7,18 @@ import java.util.Set;
 
 @Getter
 public enum ApiEndpoint {
-	SIGNIN("/api/v1/public/auth/signin", null, HttpMethod.POST),
-	TWO_FACTOR_OTP("/api/v1/public/auth/2fa/otp", null, HttpMethod.POST),
-	XSRF_TOKEN("/api/v1/public/auth/csrf-token", null, HttpMethod.GET),
-	REGISTER("/api/v1/register", null, HttpMethod.POST),
-	REGISTER_CONFIRM("/api/v1/register/{token}", null, HttpMethod.PUT),
+	SIGNIN("/auth/signin", null, HttpMethod.POST),
+	TWO_FACTOR_OTP("/auth/2fa/otp", null, HttpMethod.POST),
+	XSRF_TOKEN("/auth/csrf-token", null, HttpMethod.GET),
+	REGISTER("/auth/register", null, HttpMethod.POST),
+	REGISTER_CONFIRM("/auth/register/verify-email", null, HttpMethod.PUT),
 	UNREGISTER(
-		"/api/v1/unregister/{token}",
+		"/auth/unregister",
 		Set.of(UserRole.USER.toString(), UserRole.PUBLISHER.toString()),
 		HttpMethod.DELETE
 	),
-	
 	SIGNOUT(
-		"/api/v1/auth/signout",
+		"/auth/signout",
 		null,
 		HttpMethod.POST
 	);

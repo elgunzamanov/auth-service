@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @FeignClient(name = "user-service")
 public interface UserFeignClient {
-	@GetMapping(value = "/api/v1/users", consumes = "application/json")
+	@GetMapping(value = "/users", consumes = "application/json")
 	ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email);
 	
-	@PostMapping(value = "/api/v1/users", consumes = "application/json")
+	@PostMapping(value = "/users", consumes = "application/json")
 	ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(@Valid @RequestBody RegisterRequestDto registerRequestDto);
 }
