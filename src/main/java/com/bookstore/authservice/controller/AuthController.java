@@ -21,7 +21,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping(
-	path = "/api/v1",
+	path = "/auth",
 	produces = {MediaType.APPLICATION_JSON_VALUE}
 )
 public class AuthController {
@@ -29,7 +29,7 @@ public class AuthController {
 	private final CookieService cookieService;
 	private final AuthService authService;
 	
-	@PostMapping("/public/auth/signin")
+	@PostMapping("/signin")
 	public ResponseEntity<SuccessResponse<Map<String, String>>> signin(HttpServletResponse response, Authentication auth) {
 		String email = auth.getName();
 		authService.issuePreAuthToken(auth, response);
@@ -46,7 +46,7 @@ public class AuthController {
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
-	@PostMapping("/public/auth/2fa/otp")
+	@PostMapping("/2fa/otp")
 	public ResponseEntity<SuccessResponse<Void>> verifyOtp(HttpServletResponse response) {
 		cookieService.clearPreAuthTokenCookie(response);
 		
@@ -58,7 +58,7 @@ public class AuthController {
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
-	@GetMapping("/public/auth/csrf-token")
+	@GetMapping("/csrf-token")
 	public ResponseEntity<SuccessResponse<Void>> triggerCsrfToken() {
 		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
 			.status(HttpStatus.OK.value())
@@ -67,7 +67,7 @@ public class AuthController {
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
-	@PostMapping("/auth/signout")
+	@PostMapping("/signout")
 	public ResponseEntity<SuccessResponse<Void>> signout(HttpServletResponse response) {
 		cookieService.clearAccessTokenCookie(response);
 		cookieService.clearCsrfTokenCookie(response);

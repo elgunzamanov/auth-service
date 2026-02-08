@@ -22,7 +22,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping(
-	path = "/api/v1",
+	path = "/auth",
 	produces = {MediaType.APPLICATION_JSON_VALUE}
 )
 @Validated
@@ -30,7 +30,7 @@ public class RegisterController {
 	private final UserFeignClient userFeignClient;
 	private final EmailService emailService;
 
-	@PostMapping("/public/register")
+	@PostMapping("/register")
 	public ResponseEntity<SuccessResponse<Void>> registerUser(
 		@Valid @RequestBody RegisterRequestDto registerRequestDto
 	) {
@@ -56,7 +56,7 @@ public class RegisterController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
 	}
 	
-	//@PatchMapping("/public/register/verify-email")
+	//@PatchMapping("/register/verify-email")
 	//public ResponseEntity<SuccessResponse<Void>> verifyEmail() {
 	//	userService.verifyEmail();
 	//
