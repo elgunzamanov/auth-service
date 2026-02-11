@@ -1,6 +1,7 @@
 package com.bookstore.authservice.exception;
 
 import com.bookstore.authservice.constant.ErrorMessage;
+import com.bookstore.authservice.dto.common.ErrorResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,7 +14,6 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Component
 @RequiredArgsConstructor
@@ -34,13 +34,12 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
 		response.setStatus(HttpStatus.UNAUTHORIZED.value());
 		response.setContentType("application/json;charset=UTF-8");
 		
-		ErrorResponse errorResponse = new ErrorResponse(
-			LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")),
-			HttpStatus.UNAUTHORIZED.value(),
-			HttpStatus.UNAUTHORIZED.getReasonPhrase(),
-			message,
-			request.getRequestURI()
-		);
+		ErrorResponse errorResponse = ErrorResponse.builder()
+			.path(request.getRequestURI())
+			.status(HttpStatus.UNAUTHORIZED.value())
+			.message(message)
+			.time(LocalDateTime.now())
+			.build();
 		
 		if (!response.isCommitted()) {
 			objectMapper.writeValue(response.getOutputStream(), errorResponse);

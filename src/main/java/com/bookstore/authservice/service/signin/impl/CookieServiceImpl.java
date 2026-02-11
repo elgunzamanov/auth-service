@@ -1,6 +1,7 @@
-package com.bookstore.authservice.service.auth;
+package com.bookstore.authservice.service.signin.impl;
 
 import com.bookstore.authservice.config.SecurityProperties;
+import com.bookstore.authservice.service.signin.CookieService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,12 +15,13 @@ import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
-public class CookieService {
+public class CookieServiceImpl implements CookieService {
 	private static final String EMPTY_VALUE = "";
 	private static final String ROOT_PATH = "/";
 	
 	private final SecurityProperties secProps;
 	
+	@Override
 	public String getTokenFromCookie(HttpServletRequest request, String cookieName) {
 		if (Objects.isNull(request.getCookies())) return null;
 		
@@ -30,6 +32,7 @@ public class CookieService {
 			.orElse(null);
 	}
 	
+	@Override
 	public void addJwtCookie(HttpServletResponse response, String cookieName, String jwt) {
 		ResponseCookie cookie = ResponseCookie.from(cookieName, jwt)
 			.path(secProps.getJwt().getAccessToken().getPath())
@@ -41,6 +44,7 @@ public class CookieService {
 		response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
 	}
 	
+	@Override
 	public void clearPreAuthTokenCookie(HttpServletResponse response) {
 		clearCookie(
 			response,
@@ -50,6 +54,7 @@ public class CookieService {
 		);
 	}
 	
+	@Override
 	public void clearAccessTokenCookie(HttpServletResponse response) {
 		clearCookie(
 			response,
@@ -59,6 +64,7 @@ public class CookieService {
 		);
 	}
 	
+	@Override
 	public void clearCsrfTokenCookie(HttpServletResponse response) {
 		clearCookie(
 			response,

@@ -1,22 +1,27 @@
 package com.bookstore.authservice.service.client;
 
-import com.bookstore.authservice.dto.auth.AuthUserDto;
-import com.bookstore.authservice.dto.auth.RegisterRequestDto;
-import com.bookstore.authservice.dto.auth.RegisterResponseDto;
-import com.bookstore.authservice.dto.common.SuccessResponse;
+import com.bookstore.authservice.dto.auth.UserAuthInfo;
+import com.bookstore.authservice.dto.auth.SignUpRequest;
+import com.bookstore.authservice.dto.auth.SignUpResponse;
+import com.bookstore.authservice.dto.auth.VerificationTokenRequest;
 import jakarta.validation.Valid;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @FeignClient(name = "user-service")
 public interface UserFeignClient {
-	@GetMapping(value = "/users", consumes = "application/json")
-	ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email);
+	@GetMapping(value = "/users")
+	UserAuthInfo getUser(@RequestParam("email") String email);
 	
-	@PostMapping(value = "/users", consumes = "application/json")
-	ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(@Valid @RequestBody RegisterRequestDto registerRequestDto);
+	@PostMapping(value = "/users")
+	SignUpResponse createUser(@Valid @RequestBody SignUpRequest signUpRequest);
+	
+	@PutMapping(value = "/users/verification-token")
+	void updateVerificationToken(@RequestBody VerificationTokenRequest request);
+	
+	@GetMapping(value = "/users/verification-token")
+	SignUpResponse getUserByVerificationToken(@RequestParam("verificationToken") String verificationToken);
+	
+	@PutMapping(value = "/users")
+	void markUserAsVerified(@RequestParam("email") String email);
 }

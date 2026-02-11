@@ -1,5 +1,6 @@
-package com.bookstore.authservice.service.common;
+package com.bookstore.authservice.service.common.impl;
 
+import com.bookstore.authservice.service.common.NotificationService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Value;
@@ -13,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 @Service
-public class EmailService {
+public class EmailService implements NotificationService {
 	private final JavaMailSender javaMailSender;
 	
 	@Value("${base-url.website}")
@@ -26,8 +27,9 @@ public class EmailService {
 		this.javaMailSender = javaMailSender;
 	}
 	
+	@Override
 	@Async
-	public void sendEmail(String recipient, String subject, String body) {
+	public void send(String recipient, String subject, String body) {
 		try {
 			MimeMessage mimeMessage = javaMailSender.createMimeMessage();
 			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, "utf-8");
@@ -53,21 +55,30 @@ public class EmailService {
 		}
 	}
 	
-	public String loadUserRegistrationTemplate(String templatePath) {
-		return loadTemplate(
-			templatePath,
-			Map.of("${websiteBaseUrl}", websiteBaseUrl)
-		);
-	}
-	
-	public String loadOtpVerificationTemplate(String templatePath, String otp, String otpExpiration) {
+	@Override
+	public String loadUserRegistrationTemplate(
+		String templatePath,
+		String token,
+		String firstName,
+		String lastName
+	) {
 		return loadTemplate(
 			templatePath,
 			Map.of(
-				"${otp}", otp,
-				"${otpExpiration}", otpExpiration,
-				"${websiteBaseUrl}", websiteBaseUrl
+				"${websiteBaseUrl}", websiteBaseUrl,
+				"${token}", token,
+				"${firstName}", firstName,
+				"${lastName}", lastName
 			)
 		);
+	}
+	
+	@Override
+	public String loadOtpVerificationTemplate(String templatePath, String otp, String otpExpiration) {
+		return loadTemplate(templatePath, Map.of(
+			"${otp}", otp,
+			"${otpExpiration}", otpExpiration,
+			"${websiteBaseUrl}", websiteBaseUrl
+		));
 	}
 }

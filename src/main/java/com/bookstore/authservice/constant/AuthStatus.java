@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum AuthStatus {
-    REGISTERED_VERIFY_EMAIL("You registered successfully. Please check your email to verify your account."),
+    SIGNED_UP_VERIFY_EMAIL("You signed up successfully. Please check your email to verify your account."),
     EMAIL_VERIFIED_SUCCESS("Email verified successfully. You can now sign in."),
     OTP_SENT_EMAIL("OTP has been sent to your email. Please verify to complete sign in."),
     OTP_VERIFIED_SUCCESS("OTP verified successfully. You are now signed in."),

@@ -8,10 +8,9 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
-@Setter
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SuccessResponse<T> {
+public final class SuccessResponse<T> {
 	int status;
 	String message;
 	T data;

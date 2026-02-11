@@ -1,6 +1,7 @@
 package com.bookstore.authservice.exception;
 
 import com.bookstore.authservice.constant.ErrorMessage;
+import com.bookstore.authservice.dto.common.ErrorResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -12,7 +13,6 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @RequiredArgsConstructor
 public class JsonAccessDeniedHandler implements AccessDeniedHandler {
@@ -28,13 +28,12 @@ public class JsonAccessDeniedHandler implements AccessDeniedHandler {
 		response.setStatus(HttpStatus.FORBIDDEN.value());
 		response.setContentType("application/json;charset=UTF-8");
 		
-		ErrorResponse errorResponse = new ErrorResponse(
-			LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")),
-			HttpStatus.FORBIDDEN.value(),
-			HttpStatus.FORBIDDEN.getReasonPhrase(),
-			ErrorMessage.ACCESS_DENIED.getMessage(),
-			request.getRequestURI()
-		);
+		ErrorResponse errorResponse = ErrorResponse.builder()
+			.path(request.getRequestURI())
+			.status(HttpStatus.FORBIDDEN.value())
+			.message(ErrorMessage.AUTHORIZATION_FAILED.getMessage())
+			.time(LocalDateTime.now())
+			.build();
 		
 		if (!response.isCommitted()) {
 			objectMapper.writeValue(response.getOutputStream(), errorResponse);

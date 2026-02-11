@@ -1,5 +1,6 @@
-package com.bookstore.authservice.service.auth;
+package com.bookstore.authservice.service.signin.impl;
 
+import com.bookstore.authservice.service.signin.JwtService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
@@ -16,19 +17,21 @@ import java.util.Objects;
 import java.util.function.Function;
 
 @Service
-public class JwtService {
+public class JwtServiceImpl implements JwtService {
 	private final SecretKey secretKey;
 	
-	public JwtService(@Value("${security.jwt.secret}") String secret) {
+	public JwtServiceImpl(@Value("${security.jwt.secret}") String secret) {
 		this.secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
 	}
 	
+	@Override
 	public String generateAccessToken(Authentication authentication, long expiration, String authorities) {
 		return generateToken(authentication, expiration,
 			Map.of("authorities", authorities)
 		);
 	}
 	
+	@Override
 	public String generatePreAuthToken(Authentication authentication, long expiration, boolean keepMeSignedIn) {
 		return generateToken(authentication, expiration,
 			Map.of(
@@ -38,25 +41,7 @@ public class JwtService {
 		);
 	}
 	
-	private String generateToken(
-		Authentication authentication,
-		long expiration,
-		Map<String, Object> extraClaims
-	) {
-		JwtBuilder builder = Jwts.builder()
-			.issuer("Book Store")
-			.subject("bookstore.com")
-			.claim("username", authentication.getName())
-			.issuedAt(new Date())
-			.expiration(new Date(System.currentTimeMillis() + expiration));
-		
-		if (Objects.nonNull(extraClaims) && !extraClaims.isEmpty()) {
-			extraClaims.forEach(builder::claim);
-		}
-		
-		return builder.signWith(secretKey).compact();
-	}
-	
+	@Override
 	public boolean isTokenValid(String token) {
 		try {
 			Claims claims = parseJwtClaims(token);
@@ -67,6 +52,7 @@ public class JwtService {
 		}
 	}
 	
+	@Override
 	public Claims parseJwtClaims(String jwt) {
 		return Jwts.parser()
 			.verifyWith(secretKey)
@@ -75,20 +61,43 @@ public class JwtService {
 			.getPayload();
 	}
 	
+	@Override
 	public <T> T parseJwtClaim(String jwt, Function<Claims, T> claimsResolver) {
 		Claims claims = parseJwtClaims(jwt);
 		return claimsResolver.apply(claims);
 	}
 	
+	@Override
 	public String parseUsername(String jwt) {
-		return parseJwtClaim(jwt, claims -> claims.get("username", String.class));
+		return parseJwtClaim(jwt, claims -> claims.get("email", String.class));
 	}
 	
+	@Override
 	public boolean parseOtpVerified(String jwt) {
 		return parseJwtClaim(jwt, claims -> claims.get("otpVerified", Boolean.class));
 	}
 	
+	@Override
 	public boolean parseKeepMeSignedIn(String jwt) {
 		return parseJwtClaim(jwt, claims -> claims.get("keepMeSignedIn", Boolean.class));
+	}
+	
+	private String generateToken(
+		Authentication authentication,
+		long expiration,
+		Map<String, Object> extraClaims
+	) {
+		JwtBuilder builder = Jwts.builder()
+			.issuer("Book Store")
+			.subject("bookstore.com")
+			.claim("email", authentication.getName())
+			.issuedAt(new Date())
+			.expiration(new Date(System.currentTimeMillis() + expiration));
+		
+		if (Objects.nonNull(extraClaims) && !extraClaims.isEmpty()) {
+			extraClaims.forEach(builder::claim);
+		}
+		
+		return builder.signWith(secretKey).compact();
 	}
 }

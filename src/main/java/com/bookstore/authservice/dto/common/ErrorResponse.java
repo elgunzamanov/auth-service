@@ -7,12 +7,11 @@ import lombok.experimental.FieldDefaults;
 import java.time.LocalDateTime;
 
 @Getter
-@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ErrorResponse {
+public final class ErrorResponse {
 	String path;
 	int status;
 	String message;

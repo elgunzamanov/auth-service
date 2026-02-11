@@ -1,9 +1,9 @@
 package com.bookstore.authservice.security.filter;
 
 import com.bookstore.authservice.constant.ApiEndpoint;
+import com.bookstore.authservice.dto.auth.SignInRequest;
 import com.bookstore.authservice.exception.JsonAuthenticationEntryPoint;
 import com.bookstore.authservice.security.details.WebAuthDetails;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -21,7 +21,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.Map;
 
 @RequiredArgsConstructor
 @Component
@@ -37,17 +36,15 @@ public class JsonUsernamePasswordAuthenticationFilter extends OncePerRequestFilt
 		@NonNull FilterChain filterChain
 	) throws ServletException, IOException {
 		try {
-			Map<String, String> credentials = objectMapper.readValue(
-				request.getInputStream(),
-				new TypeReference<>() {}
-			);
+			SignInRequest requestBody = objectMapper
+				.readValue(request.getInputStream(), SignInRequest.class);
 			
-			String username = credentials.get("username");
-			String password = credentials.get("password");
-			boolean keepMeSignedIn = Boolean.parseBoolean(credentials.get("keepMeSignedIn"));
+			String email = requestBody.email();
+			String password = requestBody.password();
+			boolean keepMeSignedIn = requestBody.keepMeSignedIn();
 			
 			WebAuthDetails details = new WebAuthDetails(keepMeSignedIn);
-			UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
+			UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(email, password);
 			token.setDetails(details);
 			
 			Authentication authentication = authenticationManager.authenticate(token);

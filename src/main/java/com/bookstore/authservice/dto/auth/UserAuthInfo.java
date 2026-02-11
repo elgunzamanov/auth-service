@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.Set;
 
 @Data
-public class AuthUserDto {
+public class UserAuthInfo {
 	private String email;
 	private String passwordHash;
 	private Boolean isVerified;

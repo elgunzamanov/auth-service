@@ -1,6 +1,6 @@
 package com.bookstore.authservice.config;
 
-import com.bookstore.authservice.dto.auth.AuthUserDto;
+import com.bookstore.authservice.dto.auth.UserAuthInfo;
 import com.bookstore.authservice.constant.ErrorMessage;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import feign.FeignException;
@@ -26,26 +26,22 @@ public class CustomUserDetailsService implements UserDetailsService {
 	@Override
 	@NonNull
 	public UserDetails loadUserByUsername(@NonNull String username) throws AuthenticationException {
-		AuthUserDto authUserDto;
+		UserAuthInfo userAuthInfo;
 		try {
-			authUserDto = Objects.requireNonNull(userFeignClient.getUser(username).getBody()).getData();
+			userAuthInfo = Objects.requireNonNull(userFeignClient.getUser(username));
 		} catch (FeignException.NotFound | NullPointerException ex) {
 			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
-		if (authUserDto == null) {
-			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
-		}
-		
-		if (!authUserDto.getIsVerified()) {
+		if (!userAuthInfo.getIsVerified()) {
 			throw new DisabledException(ErrorMessage.ACCOUNT_NOT_VERIFIED.getMessage());
 		}
 		
-		if (!authUserDto.getIsEnabled()) {
+		if (!userAuthInfo.getIsEnabled()) {
 			throw new DisabledException(ErrorMessage.ACCOUNT_DISABLED.getMessage());
 		}
 		
-		var authorities = Optional.ofNullable(authUserDto.getRoles())
+		var authorities = Optional.ofNullable(userAuthInfo.getRoles())
 			.map(roles -> roles.stream()
 				.filter(role -> role.getName() != null)
 				.map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
@@ -53,8 +49,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 			.orElse(java.util.Collections.emptyList());
 		
 		return new User(
-			authUserDto.getEmail(),
-			authUserDto.getPasswordHash(),
+			userAuthInfo.getEmail(),
+			userAuthInfo.getPasswordHash(),
 			authorities
 		);
 	}

@@ -15,6 +15,11 @@ spring:
                auth: true
                starttls:
                   enable: true
+   cloud:
+      openfeign:
+         httpclient:
+            hc5:
+               enabled: true
 
 base-url:
    website: http://localhost:3000
