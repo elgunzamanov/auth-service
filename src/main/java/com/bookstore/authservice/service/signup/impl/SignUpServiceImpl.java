@@ -2,7 +2,7 @@ package com.bookstore.authservice.service.signup.impl;
 
 import com.bookstore.authservice.dto.auth.SignUpRequest;
 import com.bookstore.authservice.dto.auth.SignUpResponse;
-import com.bookstore.authservice.dto.auth.VerificationTokenRequest;
+import com.bookstore.authservice.dto.auth.VerificationToken;
 import com.bookstore.authservice.exception.NotAcceptedTermsException;
 import com.bookstore.authservice.exception.RoleNotFoundException;
 import com.bookstore.authservice.exception.UserAlreadyExistsException;
@@ -36,7 +36,7 @@ public class SignUpServiceImpl implements SignUpService {
 			LocalDateTime expiresAt = LocalDateTime.now().plusHours(24);
 			
 			userFeignClient.updateVerificationToken(
-				new VerificationTokenRequest(signUpResponse.email(), token, expiresAt)
+				new VerificationToken(signUpResponse.email(), token, expiresAt)
 			);
 			
 			sendConfirmationEmail(signUpResponse, "templates/user-registration.html", token);

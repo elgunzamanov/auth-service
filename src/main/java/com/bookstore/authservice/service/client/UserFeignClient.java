@@ -3,7 +3,7 @@ package com.bookstore.authservice.service.client;
 import com.bookstore.authservice.dto.auth.UserAuthInfo;
 import com.bookstore.authservice.dto.auth.SignUpRequest;
 import com.bookstore.authservice.dto.auth.SignUpResponse;
-import com.bookstore.authservice.dto.auth.VerificationTokenRequest;
+import com.bookstore.authservice.dto.auth.VerificationToken;
 import jakarta.validation.Valid;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +17,7 @@ public interface UserFeignClient {
 	SignUpResponse createUser(@Valid @RequestBody SignUpRequest signUpRequest);
 	
 	@PutMapping(value = "/users/verification-token")
-	void updateVerificationToken(@RequestBody VerificationTokenRequest request);
+	void updateVerificationToken(@RequestBody VerificationToken request);
 	
 	@GetMapping(value = "/users/verification-token")
 	SignUpResponse getUserByVerificationToken(@RequestParam("verificationToken") String verificationToken);
