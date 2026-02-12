@@ -22,9 +22,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 	private final ObjectMapper objectMapper;
 	
-	public SecurityConfig(
-		ObjectMapper objectMapper
-	) {
+	public SecurityConfig(ObjectMapper objectMapper) {
 		this.objectMapper = objectMapper;
 	}
 	

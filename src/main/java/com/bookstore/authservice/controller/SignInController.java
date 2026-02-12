@@ -38,7 +38,7 @@ public class SignInController {
 		
 		return ResponseEntity.ok(successResponse);
 	}
-	
+
 	@PostMapping("/2fa/otp")
 	public ResponseEntity<SuccessResponse<Void>> verifyOtp(HttpServletResponse response) {
 		cookieService.clearPreAuthTokenCookie(response);

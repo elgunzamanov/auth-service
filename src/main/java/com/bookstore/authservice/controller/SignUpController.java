@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 public class SignUpController {
 	private final SignUpService signUpService;
-
+	
 	@PostMapping("/signup")
 	public ResponseEntity<SuccessResponse<Void>> signUpUser(
 		@Valid @RequestBody SignUpRequest signUpRequest

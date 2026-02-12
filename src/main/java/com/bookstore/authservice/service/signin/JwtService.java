@@ -10,7 +10,6 @@ import java.util.function.Function;
  * generating tokens, validating tokens, and extracting claims.
  */
 public interface JwtService {
-	
 	/**
 	 * Generates an access token for the given {@link Authentication}.
 	 *
