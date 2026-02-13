@@ -14,7 +14,7 @@ public enum ApiEndpoint {
 	XSRF_TOKEN(BASE.path("/csrf-token"), null, HttpMethod.GET),
 	SIGN_UP(BASE.path("/signup"), null, HttpMethod.POST),
 	SIGN_UP_VERIFICATION(BASE.path("/signup/verify-email"), null, HttpMethod.PUT),
-	SIGNOUT(BASE.path("/signout"), Set.of(), HttpMethod.POST);
+	SIGNOUT(BASE.path("/signout"), null, HttpMethod.POST);
 	
 	private final String path;
 	private final Set<UserRole> allowedRoles;
@@ -28,15 +28,5 @@ public enum ApiEndpoint {
 	
 	public boolean isPublic() {
 		return allowedRoles == null;
-	}
-	
-	public String[] allowedRoleNames() {
-		if (allowedRoles == null || allowedRoles.isEmpty()) {
-			return new String[0];
-		}
-		
-		return allowedRoles.stream()
-			.map(Enum::name)
-			.toArray(String[]::new);
 	}
 }

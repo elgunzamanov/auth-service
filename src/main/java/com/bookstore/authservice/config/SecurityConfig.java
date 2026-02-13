@@ -49,11 +49,6 @@ public class SecurityConfig {
 					var matcher = req.requestMatchers(endpoint.getMethod(), endpoint.getPath());
 					if (endpoint.getAllowedRoles() == null) {
 						matcher.permitAll();
-					} else if (endpoint.getAllowedRoles().isEmpty()) {
-						matcher.authenticated();
-					}
-					else {
-						matcher.hasAnyRole(endpoint.allowedRoleNames());
 					}
 				}
 				

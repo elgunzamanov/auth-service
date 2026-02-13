@@ -15,7 +15,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -28,8 +27,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 	public UserDetails loadUserByUsername(@NonNull String username) throws AuthenticationException {
 		UserAuthInfo userAuthInfo;
 		try {
-			userAuthInfo = Objects.requireNonNull(userFeignClient.getUser(username));
-		} catch (FeignException.NotFound | NullPointerException ex) {
+			userAuthInfo = userFeignClient.getUser(username);
+		} catch (FeignException.NotFound ex) {
 			throw new BadCredentialsException(ErrorMessage.INVALID_CREDENTIALS.getMessage());
 		}
 		
