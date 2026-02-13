@@ -56,10 +56,10 @@ public class SignUpServiceImpl implements SignUpService {
 	
 	@Override
 	@Async
-	public void sendConfirmationEmail(SignUpResponse signUpResponse, String templatePath, String token) {
+	public void sendVerificationEmail(SignUpResponse signUpResponse, String templatePath, String token) {
 		emailService.send(
 			signUpResponse.email(),
-			"Confirm your Email",
+			"Verify your Email",
 			emailService.loadUserRegistrationTemplate(
 				templatePath,
 				token,

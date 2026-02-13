@@ -17,13 +17,13 @@ public interface SignUpService {
 	void signUp(SignUpRequest signUpRequest);
 	
 	/**
-	 * Sends a confirmation email to the user after successful registration.
+	 * Sends a verification email to the user after successful registration.
 	 *
 	 * @param signUpResponse the response object containing user details
 	 * @param templatePath   the path to the email template to be used
 	 * @param token          the verification token to include in the email
 	 */
-	void sendConfirmationEmail(SignUpResponse signUpResponse, String templatePath, String token);
+	void sendVerificationEmail(SignUpResponse signUpResponse, String templatePath, String token);
 	
 	/**
 	 * Verifies the user's email using the provided verification token.
