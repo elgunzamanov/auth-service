@@ -39,7 +39,7 @@ public class SignUpServiceImpl implements SignUpService {
 				new VerificationToken(signUpResponse.email(), token, expiresAt)
 			);
 			
-			sendConfirmationEmail(signUpResponse, "templates/user-registration.html", token);
+			sendVerificationEmail(signUpResponse, "templates/user-registration.html", token);
 		} catch (FeignException feignEx) {
 			switch (feignEx.status()) {
 				case HttpStatus.SC_BAD_REQUEST:
