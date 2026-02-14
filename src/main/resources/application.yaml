@@ -5,16 +5,17 @@ spring:
    application:
       name: auth-service
    mail:
-      host: smtp.gmail.com
+      host: smtp.mailersend.net
       port: 587
-      username: elgunzamanv@gmail.com
-      password: "hczp pslg flqi ejdm"
+      username: MS_OiUZZw@test-2p0347zodjylzdrn.mlsender.net
+      password: mssp.xfdzopa.7dnvo4do5x9g5r86.tX1m6JX
       properties:
          mail:
             smtp:
                auth: true
                starttls:
                   enable: true
+      default-encoding: UTF-8
    cloud:
       openfeign:
          httpclient:
