@@ -19,7 +19,7 @@ import java.time.Duration;
 public class SignInServiceImpl implements SignInService {
 	private final OtpService otpService;
 	
-	private static final long EXPIRATION_PRE_AUTH_TOKEN = Duration.ofSeconds(75).toMillis();
+	private static final long EXPIRATION_PRE_AUTH_TOKEN = Duration.ofSeconds(63).toMillis();
 	private final JwtService jwtService;
 	private final SecurityProperties secProps;
 	private final CookieService cookieService;
@@ -28,8 +28,8 @@ public class SignInServiceImpl implements SignInService {
 	public SignInResponse signIn(Authentication auth, HttpServletResponse response) {
 		String email = auth.getName();
 		issuePreAuthToken(auth, response);
-		long otpTtl = otpService.sendOtpEmail(email);
-		return new SignInResponse(otpTtl);
+		long ttlSeconds = otpService.sendOtpEmail(email);
+		return new SignInResponse(ttlSeconds);
 	}
 	
 	@Override

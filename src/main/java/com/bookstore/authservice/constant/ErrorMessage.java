@@ -17,7 +17,8 @@ public enum ErrorMessage {
 	VERIFICATION_TOKEN_EXPIRED("Verification token expired"),
 	TERMS_NOT_ACCEPTED("User must accept terms and conditions."),
 	EMAIL_ALREADY_SIGNED_UP("This email is already signed up."),
-	DEFAULT_ROLE_NOT_FOUND("Default role not found.");
+	DEFAULT_ROLE_NOT_FOUND("Default role not found."),
+	USER_ALREADY_VERIFIED("User already verified.");
 	
 	private final String message;
 	

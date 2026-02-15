@@ -63,6 +63,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return buildErrorResponse(ex, HttpStatus.NOT_FOUND, request);
 	}
 	
+	@ExceptionHandler(UserAlreadyVerifiedException.class)
+	public ResponseEntity<ErrorResponse> handleUserAlreadyVerifiedException(UserAlreadyVerifiedException ex, WebRequest request) {
+		return buildErrorResponse(ex, HttpStatus.CONFLICT, request);
+	}
+	
 	private ResponseEntity<ErrorResponse> buildErrorResponse(
 		Exception ex,
 		HttpStatus status,

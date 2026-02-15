@@ -3,10 +3,7 @@ package com.bookstore.authservice.service.signup.impl;
 import com.bookstore.authservice.dto.auth.SignUpRequest;
 import com.bookstore.authservice.dto.auth.SignUpResponse;
 import com.bookstore.authservice.dto.auth.VerificationToken;
-import com.bookstore.authservice.exception.NotAcceptedTermsException;
-import com.bookstore.authservice.exception.RoleNotFoundException;
-import com.bookstore.authservice.exception.UserAlreadyExistsException;
-import com.bookstore.authservice.exception.VerificationTokenExpiredException;
+import com.bookstore.authservice.exception.*;
 import com.bookstore.authservice.service.client.UserFeignClient;
 import com.bookstore.authservice.service.common.impl.EmailService;
 import com.bookstore.authservice.service.signup.SignUpService;
@@ -76,6 +73,12 @@ public class SignUpServiceImpl implements SignUpService {
 			throw new VerificationTokenExpiredException(VERIFICATION_TOKEN_EXPIRED.getMessage());
 		}
 
-		userFeignClient.markUserAsVerified(signUpResponse.email());
+		try {
+			userFeignClient.markUserAsVerified(signUpResponse.email());
+		} catch (FeignException feignEx) {
+			if (feignEx.status() == HttpStatus.CONFLICT.value()) {
+				throw new UserAlreadyVerifiedException(USER_ALREADY_VERIFIED.getMessage());
+			}
+		}
 	}
 }

@@ -63,7 +63,7 @@ public class SignInServiceImplTest {
 		SignInResponse result = signInService.signIn(authentication, response);
 		
 		assertNotNull(result);
-		assertEquals(mockOtpTtl, result.otpTtl());
+		assertEquals(mockOtpTtl, result.ttlSeconds());
 		
 		verify(cookieService, times(1)).addJwtCookie(response, PRE_AUTH_COOKIE_NAME, MOCK_JWT);
 		verify(otpService, times(1)).sendOtpEmail(TEST_EMAIL);
