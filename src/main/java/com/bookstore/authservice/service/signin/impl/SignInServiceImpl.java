@@ -28,8 +28,8 @@ public class SignInServiceImpl implements SignInService {
 	public SignInResponse signIn(Authentication auth, HttpServletResponse response) {
 		String email = auth.getName();
 		issuePreAuthToken(auth, response);
-		String expiresAt = otpService.sendOtpEmail(email);
-		return new SignInResponse(expiresAt);
+		long otpTtl = otpService.sendOtpEmail(email);
+		return new SignInResponse(otpTtl);
 	}
 	
 	@Override

@@ -11,22 +11,24 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @Service
 public class OtpServiceImpl implements OtpService {
-	private static final long EXPIRATION_OTP_SECONDS = 60;
+	private static final int EXPIRATION_OTP_SECONDS = 60;
 	private static final int MAX_ATTEMPTS = 3;
 	
 	private final OtpStorageService otpStorageService;
 	private final EmailService emailService;
 	
 	@Override
-	public String sendOtpEmail(String email) {
+	public long sendOtpEmail(String email) {
 		if (otpStorageService.exists(email)) {
-			throw new IllegalStateException("OTP already sent. Please wait before requesting again.");
+			throw new IllegalStateException(
+				"OTP already sent. Please wait before requesting again."
+			);
 		}
 		
 		String otp = OtpUtil.generateOtp();
 		String hashedOtp = OtpUtil.hashOtp(otp);
 		
-		String expiresAt = otpStorageService.storeOtp(email, hashedOtp, EXPIRATION_OTP_SECONDS);
+		otpStorageService.storeOtp(email, hashedOtp, EXPIRATION_OTP_SECONDS);
 		
 		emailService.send(
 			email,
@@ -38,12 +40,13 @@ public class OtpServiceImpl implements OtpService {
 			)
 		);
 		
-		return expiresAt;
+		return EXPIRATION_OTP_SECONDS;
 	}
 	
 	@Override
 	public boolean verifyOtp(String email, String submittedOtp) {
 		OtpData entry = otpStorageService.getOtpEntry(email);
+		
 		if (entry == null) {
 			return false;
 		}

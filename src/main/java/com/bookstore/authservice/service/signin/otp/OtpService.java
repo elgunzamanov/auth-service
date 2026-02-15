@@ -5,9 +5,9 @@ public interface OtpService {
 	 * Generates an OTP, stores it, and sends it via email.
 	 *
 	 * @param email the email address to send the OTP to
-	 * @return the OTP expiration time formatted as "yyyy-MM-dd'T'HH:mm:ss"
+	 * @return the OTP expiration time as long
 	 */
-	String sendOtpEmail(String email);
+	long sendOtpEmail(String email);
 	
 	/**
 	 * Verifies a submitted OTP against the stored hashed OTP.

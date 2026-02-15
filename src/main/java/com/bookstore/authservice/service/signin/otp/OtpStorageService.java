@@ -25,9 +25,8 @@ public interface OtpStorageService {
 	 * @param email      the unique identifier associated with the OTP (usually user email)
 	 * @param hashedOtp  the securely hashed OTP value
 	 * @param ttlSeconds the expiration time in seconds
-	 * @return formatted expiration timestamp as a String
 	 */
-	String storeOtp(String email, String hashedOtp, long ttlSeconds);
+	void storeOtp(String email, String hashedOtp, long ttlSeconds);
 	
 	/**
 	 * Retrieves the stored OTP entry for the given email.

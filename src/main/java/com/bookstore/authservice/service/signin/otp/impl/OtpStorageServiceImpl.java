@@ -6,9 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -20,38 +17,24 @@ public class OtpStorageServiceImpl implements OtpStorageService {
 	private final StringRedisTemplate redisTemplate;
 	
 	@Override
-	public String storeOtp(String email, String hashedOtp, long ttlSeconds) {
+	public void storeOtp(String email, String hashedOtp, long ttlSeconds) {
 		String otpKey = OTP_PREFIX + email;
 		String attemptKey = ATTEMPT_PREFIX + email;
+		redisTemplate.opsForValue().set(otpKey, hashedOtp, ttlSeconds, TimeUnit.SECONDS);
 		
-		Instant expiresAt = Instant.now().plusSeconds(ttlSeconds);
-		
-		redisTemplate.opsForValue()
-			.set(otpKey, hashedOtp, ttlSeconds, TimeUnit.SECONDS);
-		
-		redisTemplate.opsForValue()
-			.set(attemptKey, "0", ttlSeconds, TimeUnit.SECONDS);
-		
-		DateTimeFormatter formatter = DateTimeFormatter
-			.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
-			.withZone(ZoneId.systemDefault());
-		
-		return formatter.format(expiresAt);
+		redisTemplate.delete(attemptKey);
 	}
 	
 	@Override
 	public OtpData getOtpEntry(String email) {
 		String otpKey = OTP_PREFIX + email;
-		
 		String hashedOtp = redisTemplate.opsForValue().get(otpKey);
+		
 		if (hashedOtp == null) {
 			return null;
 		}
 		
-		Long ttl = redisTemplate.getExpire(otpKey, TimeUnit.MILLISECONDS);
-		long expiresAt = Instant.now().toEpochMilli() + (ttl != null ? ttl : 0);
-		
-		return new OtpData(hashedOtp, expiresAt);
+		return new OtpData(hashedOtp, 0);
 	}
 	
 	@Override
@@ -70,6 +53,11 @@ public class OtpStorageServiceImpl implements OtpStorageService {
 	public int incrementAttempts(String email) {
 		String attemptKey = ATTEMPT_PREFIX + email;
 		Long attempts = redisTemplate.opsForValue().increment(attemptKey);
+		
+		Long ttl = redisTemplate.getExpire(OTP_PREFIX + email, TimeUnit.SECONDS);
+		if (ttl != null && ttl > 0) {
+			redisTemplate.expire(attemptKey, ttl, TimeUnit.SECONDS);
+		}
 		
 		return attempts != null ? attempts.intValue() : 0;
 	}
