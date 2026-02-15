@@ -12,8 +12,8 @@ import com.bookstore.authservice.service.common.impl.EmailService;
 import com.bookstore.authservice.service.signup.SignUpService;
 import feign.FeignException;
 import lombok.RequiredArgsConstructor;
-import org.apache.hc.core5.http.HttpStatus;
-import org.springframework.scheduling.annotation.Async;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -21,6 +21,7 @@ import java.util.UUID;
 
 import static com.bookstore.authservice.constant.ErrorMessage.*;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SignUpServiceImpl implements SignUpService {
@@ -41,13 +42,12 @@ public class SignUpServiceImpl implements SignUpService {
 			
 			sendVerificationEmail(signUpResponse, "templates/user-registration.html", token);
 		} catch (FeignException feignEx) {
-			switch (feignEx.status()) {
-				case HttpStatus.SC_BAD_REQUEST:
-					throw new NotAcceptedTermsException(TERMS_NOT_ACCEPTED.getMessage());
-				case HttpStatus.SC_CONFLICT:
-					throw new UserAlreadyExistsException(EMAIL_ALREADY_SIGNED_UP.getMessage());
-				case HttpStatus.SC_NOT_FOUND:
-					throw new RoleNotFoundException(DEFAULT_ROLE_NOT_FOUND.getMessage());
+			if (feignEx.status() == HttpStatus.BAD_REQUEST.value()) {
+				throw new NotAcceptedTermsException(TERMS_NOT_ACCEPTED.getMessage());
+			} else if (feignEx.status() == HttpStatus.CONFLICT.value()) {
+				throw new UserAlreadyExistsException(EMAIL_ALREADY_SIGNED_UP.getMessage());
+			} else if (feignEx.status() == HttpStatus.NOT_FOUND.value()) {
+				throw new RoleNotFoundException(DEFAULT_ROLE_NOT_FOUND.getMessage());
 			}
 		} catch (Exception ex) {
 			throw new RuntimeException("Signup failed due to internal error", ex);
@@ -55,7 +55,6 @@ public class SignUpServiceImpl implements SignUpService {
 	}
 	
 	@Override
-	@Async
 	public void sendVerificationEmail(SignUpResponse signUpResponse, String templatePath, String token) {
 		emailService.send(
 			signUpResponse.email(),
