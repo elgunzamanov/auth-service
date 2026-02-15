@@ -21,6 +21,11 @@ spring:
          httpclient:
             hc5:
                enabled: true
+   data:
+      redis:
+         host: localhost
+         port: 6379
+         timeout: 60000
 
 base-url:
    website: http://localhost:3000
