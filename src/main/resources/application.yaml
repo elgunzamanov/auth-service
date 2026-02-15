@@ -5,16 +5,16 @@ spring:
    application:
       name: auth-service
    mail:
-      host: smtp.mailersend.net
-      port: 587
-      username: MS_OiUZZw@test-2p0347zodjylzdrn.mlsender.net
-      password: mssp.xfdzopa.7dnvo4do5x9g5r86.tX1m6JX
+      host: localhost
+      port: 1025
+      username: info@bookstore.com
+      password:
       properties:
          mail:
             smtp:
-               auth: true
+               auth: false
                starttls:
-                  enable: true
+                  enable: false
       default-encoding: UTF-8
    cloud:
       openfeign:
